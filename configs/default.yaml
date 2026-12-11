@@ -1,0 +1,46 @@
+# ==========================================
+# MONKEY Two-Stage Gaussian DETR Config
+# ==========================================
+
+dataset:
+  zarr_directory: "/path/monkey_zarr"
+  fold_root: "/path/MONKEY_5fold"
+  test_fold: 0
+  train_val_split: 0.8
+  seed: 42
+  overlap_ratio: 0.5
+  image_size: 256
+
+gs:
+  grid_size: 16
+  batch_size: 8
+  epochs: 200
+  learning_rate: 1.0e-4
+  num_workers: 8
+  save_interval: 10
+
+detection:
+  grid_size: 16
+  gs_checkpoint: "/stage1/checkpoint"
+  batch_size: 16
+  epochs: 150
+  learning_rate: 1.0e-4
+  num_workers: 8
+  cls_weights: [1.0, 2.0]
+  save_interval: 10
+  lambda_cls: 2.0
+  lambda_coord: 5.0
+  num_classes: 2
+  num_encoder_layers: 0
+  num_decoder_layers: 3
+  d_model: 256
+  dim_feedforward: 512
+  dropout: 0.1
+  nhead: 8
+
+evaluation:
+  min_conf: 0.01
+  match_dist_lym_um: 4.0   
+  match_dist_mon_um: 5.0   
+  match_dist_inf_um: 5.0   
+  froc_target_fpis: [10, 20, 50, 100, 200, 300]
